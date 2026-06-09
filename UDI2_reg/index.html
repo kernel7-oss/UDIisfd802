@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultura Regenerativa | Día Mundial del Medio Ambiente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Fontagro-inspired palette: greens, earth tones, and warm orange accents */
+            --primary-green: #2e7d32;
+            --light-green: #aed581;
+            --accent-orange: #ef6c00;
+            --earth-brown: #5d4037;
+            --bg-color: #f1f8e9;
+            --text-dark: #263238;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(93, 64, 55, 0.85)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+        }
+
+        .date-badge {
+            background: var(--accent-orange);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(239, 108, 0, 0.4);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            max-width: 900px;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.6s backwards;
+        }
+
+        /* Wave Separator */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .wave svg {
+            position: relative;
+            display: block;
+            width: calc(130% + 1.3px);
+            height: 70px;
+        }
+
+        .wave .shape-fill {
+            fill: var(--bg-color);
+        }
+
+        /* Content Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 900;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--light-green);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(46, 125, 50, 0.15);
+            border-top-color: var(--accent-orange);
+        }
+
+        .card h3 {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #546e7a;
+            font-size: 1.1rem;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Environment Connection */
+        .environment-connection {
+            background: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .environment-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .environment-content p {
+            font-size: 1.3rem;
+            color: var(--earth-brown);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-text {
+            color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        /* ODS Section */
+        .ods-section {
+            padding: 6rem 2rem;
+            background: var(--bg-color);
+            text-align: center;
+        }
+
+        .ods-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ods-card {
+            width: 220px;
+            transition: transform 0.3s ease;
+        }
+
+        .ods-card:hover {
+            transform: scale(1.05);
+        }
+
+        .ods-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .ods-card h4 {
+            margin-top: 1rem;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer a {
+            color: var(--light-green);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Nature Particles */
+        .leaf {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--light-green);
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(45deg);
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(45deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(90vh) rotate(315deg) translateX(50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero" id="hero">
+        <div class="date-badge">5 de Junio • Día Mundial del Medio Ambiente</div>
+        <h1>Agricultura Regenerativa</h1>
+        <p class="subtitle">Innovación y cooperación regional en Argentina y Paraguay para sanar nuestros suelos y cultivar un futuro sostenible.</p>
+        
+        <div class="wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C52.16,112.5,105.7,118,159.2,114.02,213.6,110,268.46,90.43,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">El Proyecto FONTAGRO</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🌱</div>
+                <h3>¿Qué es?</h3>
+                <p>Una iniciativa de cooperación técnica que busca implementar <strong>prácticas agrícolas sostenibles</strong> como rotaciones diversificadas y cultivos de cobertura mediante la agricultura digital y de precisión.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>La Gran Alianza</h3>
+                <p>Un esfuerzo conjunto articulado por <strong>FONTAGRO</strong>, integrando conocimientos del <strong>INTA</strong> (Argentina), el <strong>IPTA</strong> (Paraguay) y el sector privado con <strong>Bayer Crop Science</strong>.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>El Objetivo</h3>
+                <p>Generar evidencia científica sólida desde fincas piloto para demostrar que la agricultura puede ser rentable y a la vez <strong>regenerar la salud de los suelos</strong>, reduciendo la huella ambiental.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="environment-connection">
+        <div class="environment-content">
+            <h2 class="section-title">El Suelo: Nuestro Aliado Ambiental</h2>
+            <p>Celebrar el <span class="highlight-text">Día Mundial del Medio Ambiente</span> no se trata solo de proteger espacios prístinos, sino de transformar cómo producimos nuestros alimentos. La <strong>agricultura regenerativa</strong> es la respuesta activa al cambio climático desde el campo.</p>
+            <p>Al recuperar la materia orgánica y fomentar la biodiversidad del suelo, este proyecto logra transformar a los campos productivos en enormes <strong>sumideros de carbono</strong>. Es un modelo que demuestra que trabajar en armonía con la naturaleza garantiza nuestra seguridad alimentaria y la resiliencia de nuestro planeta.</p>
+        </div>
+    </section>
+
+    <!-- Objetivos de Desarrollo Sostenible (ODS) -->
+    <section class="ods-section">
+        <h2 class="section-title">Alineados con el Mundo</h2>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: var(--earth-brown);">
+            Esta alianza regional impacta directamente y de manera positiva en las grandes metas globales que la ONU ha trazado para nuestro futuro.
+        </p>
+        
+        <div class="ods-grid">
+            <div class="ods-card">
+                <!-- ODS 2: Hambre Cero (Agricultura sostenible) -->
+                <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-02.jpg" alt="ODS 2 - Hambre Cero">
+                <h4>Hambre Cero</h4>
+            </div>
+            <div class="ods-card">
+                <!-- ODS 13: Acción por el clima -->
+                <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" alt="ODS 13 - Acción por el Clima">
+                <h4>Acción por el Clima</h4>
+            </div>
+            <div class="ods-card">
+                <!-- ODS 15: Vida de ecosistemas terrestres -->
+                <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-15.jpg" alt="ODS 15 - Vida de ecosistemas terrestres">
+                <h4>Vida de Ecosistemas Terrestres</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Inspirado en el proyecto oficial de <a href="https://fontagro.org/es/proyectos/agricultura-regenerativa" target="_blank">FONTAGRO</a>.</p>
+        <div style="margin-top: 1.5rem;">
+            <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--light-green);">Escanea para ver el proyecto original:</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://fontagro.org/es/proyectos/agricultura-regenerativa" alt="Código QR Fontagro" style="border-radius: 8px; border: 3px solid var(--white); box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+        </div>
+    </footer>
+
+    <script>
+        // Animations on scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.15}s`;
+                observer.observe(card);
+            });
+
+            // Add falling leaves to hero
+            const hero = document.getElementById('hero');
+            for(let i=0; i<15; i++) {
+                let leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.style.left = Math.random() * 100 + 'vw';
+                leaf.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                leaf.style.animationDelay = (Math.random() * 5) + 's';
+                hero.appendChild(leaf);
+            }
+        });
+    </script>
+</body>
+</html>

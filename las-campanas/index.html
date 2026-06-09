@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Campanas | Día Mundial del Medio Ambiente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #02c39a;
+            --secondary: #00a896;
+            --accent: #028090;
+            --dark: #05668d;
+            --light: #f0f3bd;
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background animated gradient */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(120deg, #0f172a, #05668d, #0f172a);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .date-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(to right, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            max-width: 800px;
+            color: #cbd5e1;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        /* Content Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(2, 195, 154, 0.5);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Wind Turbine Animation */
+        .turbine-container {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            width: 100px;
+            height: 150px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .pole {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100px;
+            background: linear-gradient(to right, #ccc, #fff, #ccc);
+            border-radius: 4px;
+        }
+
+        .blades {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 4s linear infinite;
+        }
+
+        .blade {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 4px;
+            height: 60px;
+            background: linear-gradient(to top, #fff, #e2e8f0);
+            transform-origin: bottom center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .blade:nth-child(1) { transform: translateX(-50%) rotate(0deg); }
+        .blade:nth-child(2) { transform: translateX(-50%) rotate(120deg); }
+        .blade:nth-child(3) { transform: translateX(-50%) rotate(240deg); }
+
+        @keyframes spin {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animated Infographic Section */
+        .infographic {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .infographic h2 {
+            font-size: 2.5rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .infographic p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .counter-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(2, 195, 154, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 2rem;
+            min-width: 250px;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--light);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Houses Animation */
+        .houses-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .house {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            position: relative;
+            clip-path: polygon(50% 0%, 100% 40%, 100% 100%, 0 100%, 0% 40%);
+            transition: all 0.5s ease;
+        }
+
+        .house.lit {
+            background-color: var(--light);
+            box-shadow: 0 0 20px rgba(240, 243, 189, 0.6);
+            transform: scale(1.1);
+        }
+
+        .house.lit::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 15px;
+            background-color: var(--primary);
+        }
+
+        /* ODS Section */
+        .ods-section {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 2rem 0;
+        }
+
+        .ods-section h2 {
+            font-size: 2.5rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .ods-section p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .ods-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .ods-card {
+            width: 200px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ods-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .ods-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .ods-card:hover img {
+            box-shadow: 0 15px 40px rgba(2, 195, 154, 0.4);
+        }
+
+        .ods-card h4 {
+            margin-top: 1.5rem;
+            color: var(--light);
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        /* Connection Section */
+        .environment-day {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .environment-day h2 {
+            font-size: 2.5rem;
+            color: var(--light);
+            margin-bottom: 2rem;
+        }
+
+        .environment-day p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .turbine-container { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animated"></div>
+
+    <div class="turbine-container">
+        <div class="pole"></div>
+        <div class="blades">
+            <div class="blade"></div>
+            <div class="blade"></div>
+            <div class="blade"></div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="date-badge">5 de Junio • Día Mundial del Medio Ambiente</div>
+        <h1>Las Campanas</h1>
+        <p class="subtitle">El parque eólico más ambicioso de Argentina. Un respiro para nuestro planeta desde la Patagonia.</p>
+    </section>
+
+    <div class="container" id="cards-container">
+        <div class="card">
+            <h3>El Proyecto</h3>
+            <p>Ubicado en Picún Leufú, cerca de Villa El Chocón. Un proyecto liderado por la firma neuquina <strong>Akros</strong> que transforma el viento patagónico en energía limpia y renovable.</p>
+        </div>
+        <div class="card">
+            <h3>La Inversión</h3>
+            <p>Con un presupuesto de <strong>US$ 240 millones</strong>, este desarrollo marca un hito en la historia energética del país, apostando por un futuro libre de combustibles fósiles.</p>
+        </div>
+        <div class="card">
+            <h3>La Capacidad</h3>
+            <p>Se instalará una potencia de <strong>185 MW</strong>. Integrado al sistema nacional, será capaz de reducir drásticamente la huella de carbono de la matriz energética del país.</p>
+        </div>
+    </div>
+
+    <!-- Animated Infographic Section -->
+    <section class="infographic" id="infographic">
+        <h2>¿Qué significan 185 MW de energía verde?</h2>
+        <p>Generar esta cantidad de energía renovable en los vientos patagónicos equivale a brindar electricidad limpia, inagotable y libre de emisiones a miles de familias.</p>
+        
+        <div class="counter-container">
+            <div class="stat-box">
+                <div class="stat-number" id="homes-counter">0</div>
+                <div class="stat-label">Hogares Iluminados</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="people-counter">0</div>
+                <div class="stat-label">Personas Beneficiadas</div>
+            </div>
+        </div>
+
+        <div class="houses-grid" id="houses-grid">
+            <!-- Casas generadas vía JS -->
+        </div>
+    </section>
+
+    <!-- Objetivos de Desarrollo Sostenible (ODS) -->
+    <section class="ods-section">
+        <h2>Objetivos de Desarrollo Sostenible</h2>
+        <p>Este proyecto contribuye activamente al cumplimiento de los Objetivos de Desarrollo Sostenible de la ONU, promoviendo un desarrollo regional más equitativo, resiliente y sostenible.</p>
+        
+        <div class="ods-grid">
+            <div class="ods-card">
+                <!-- ODS 7: Energía asequible y no contaminante -->
+                <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-07.jpg" alt="ODS 7 - Energía Asequible y No Contaminante">
+                <h4>Energía Asequible y No Contaminante</h4>
+            </div>
+            <div class="ods-card">
+                <!-- ODS 9: Industria, Innovación e Infraestructura -->
+                <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-09.jpg" alt="ODS 9 - Industria, Innovación e Infraestructura">
+                <h4>Industria, Innovación e Infraestructura</h4>
+            </div>
+            <div class="ods-card">
+                <!-- ODS 13: Acción por el clima -->
+                <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" alt="ODS 13 - Acción por el Clima">
+                <h4>Acción por el Clima</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="environment-day">
+        <h2>Un futuro sostenible</h2>
+        <p>En el marco del <span class="highlight">Día Mundial del Medio Ambiente</span>, proyectos como <strong>Las Campanas</strong> nos recuerdan que el cambio hacia la sustentabilidad es posible. Aprovechar los recursos naturales de forma responsable es el mejor regalo que le podemos hacer a nuestras futuras generaciones.</p>
+    </section>
+
+    <footer>
+        <p>Inspirado en el artículo de <a href="https://comunicacionesmineras.com/sostenible/2025/02/03/energia-renovable-en-la-patagonia-construyen-el-parque-eolico-mas-ambicioso-de-argentina/" target="_blank">Comunicaciones Mineras</a>.</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(card);
+            });
+
+            // Setup houses grid
+            const housesGrid = document.getElementById('houses-grid');
+            const totalHouses = 40; // visual representation
+            for(let i = 0; i < totalHouses; i++) {
+                const house = document.createElement('div');
+                house.classList.add('house');
+                housesGrid.appendChild(house);
+            }
+
+            // Infographic Animation
+            const infographic = document.getElementById('infographic');
+            let animated = false;
+
+            const infoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+                        animateCounters();
+                        animateHouses();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if(infographic) {
+                infoObserver.observe(infographic);
+            }
+
+            function animateCounters() {
+                const homesTarget = 200000;
+                const peopleTarget = 600000;
+                const duration = 3000; // 3 seconds
+                const frameRate = 30;
+                const totalFrames = Math.round((duration / 1000) * frameRate);
+                let currentFrame = 0;
+
+                const homesEl = document.getElementById('homes-counter');
+                const peopleEl = document.getElementById('people-counter');
+
+                const counterInterval = setInterval(() => {
+                    currentFrame++;
+                    const progress = currentFrame / totalFrames;
+                    
+                    // Ease out expo
+                    const easeOutProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+
+                    const currentHomes = Math.floor(homesTarget * easeOutProgress);
+                    const currentPeople = Math.floor(peopleTarget * easeOutProgress);
+
+                    if(homesEl) homesEl.innerText = "+" + currentHomes.toLocaleString('es-AR');
+                    if(peopleEl) peopleEl.innerText = "+" + currentPeople.toLocaleString('es-AR');
+
+                    if (currentFrame === totalFrames) {
+                        clearInterval(counterInterval);
+                    }
+                }, 1000 / frameRate);
+            }
+
+            function animateHouses() {
+                const houses = document.querySelectorAll('.house');
+                houses.forEach((house, index) => {
+                    setTimeout(() => {
+                        house.classList.add('lit');
+                    }, index * 75); // Light up one by one
+                });
+            }
+        });
+    </script>
+</body>
+</html>
